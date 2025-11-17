@@ -38,7 +38,7 @@ const Footer = () => {
         <div className="footer-content">
           <div className="footer-section">
             <div className="footer-logo">
-              <img src="public/images/multi.jpeg" alt="Universal MultiTrading Inc" />
+              <img src="/images/multi.jpeg" alt="Universal MultiTrading Inc" />
               <div className="logo-text">
                 <span className="logo-main">Universal MultiTrading</span>
                 <span className="logo-sub">Fenix Group</span>

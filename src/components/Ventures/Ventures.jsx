@@ -10,63 +10,63 @@ const Ventures = () => {
       id: 1,
       name: 'Fenix Builders & Developers',
       description: 'Specializing in residential and commercial construction, focusing on high-quality apartments, villas, and plotted site developments.',
-      image: 'public/images/FenixBuilders.jpeg',
+      image: '/images/FenixBuilders.jpeg',
       link: '/ventures#builders'
     },
     {
       id: 2,
       name: 'Fenix Exports & Imports',
       description: 'Currently exporting premium quality rice to Saudi Arabia, expanding to other international markets and exploring new product categories.',
-      image: 'public/images/FenixExports.jpeg',
+      image: '/images/FenixExports.jpeg',
       link: '/ventures#exports'
     },
     {
       id: 3,
       name: 'Fenix Interior Solutions',
       description: 'Complete end-to-end interior design and execution service provider for residential and commercial spaces.',
-      image: 'public/images/FenixInterior.jpeg',
+      image: '/images/FenixInterior.jpeg',
       link: '/ventures#interior'
     },
     {
       id: 4,
       name: 'Fenix Multi Trading',
       description: 'Engaged in TMT Steel Trading, with vision to diversify into various commodities and trading opportunities.',
-      image: 'public/images/FenixMultiTrading.jpeg',
+      image: '/images/FenixMultiTrading.jpeg',
       link: '/ventures#trading'
     },
     {
       id: 5,
       name: 'Fenix Travel Solutions',
       description: 'Premium transportation service for large events, weddings, and VIP movements with tailored concierge services.',
-      image: 'public/images/FenixTravel.jpeg',
+      image: '/images/FenixTravel.jpeg',
       link: '/ventures#travel'
     },
     {
       id: 6,
       name: 'Fenix Foundation',
       description: 'Non-profit initiative committed to social welfare, providing free medicines, scholarships, and fulfilling fundamental human needs.',
-      image: 'public/images/FenixFoundation.jpeg',
+      image: '/images/FenixFoundation.jpeg',
       link: '/ventures#foundation'
     },
     {
       id: 7,
       name: 'Le Acqua',
       description: 'Trusted packaged drinking water brand ensuring safe and clean drinking water for individuals and businesses.',
-      image: 'public/images/LeAqua.jpeg',
+      image: '/images/LeAqua.jpeg',
       link: '/ventures#acqua'
     },
     {
       id: 8,
       name: 'Med-X Pharma',
       description: 'Wholesale and retail pharmacy chain making quality medicines and healthcare products accessible and affordable.',
-      image: 'public/images/Med_x.jpeg',
+      image: '/images/Med_x.jpeg',
       link: '/ventures#pharma'
     },
     {
       id: 9,
       name: 'Autofix Car Care & Services',
       description: 'One-stop destination for car repairs, detailing, and painting, delivering high-quality automobile maintenance service.',
-      image: 'public/images/FenixTravel.jpeg',
+      image: '/images/FenixTravel.jpeg',
       link: '/ventures#car-care'
     }
   ]

@@ -92,10 +92,10 @@ const AboutPage = () => {
             <div className="overview-image reveal">
               <div className="image-container">
                 <img 
-                  src="public/images/multi.jpeg" 
+                  src="/images/multi.jpeg" 
                   alt="Universal MultiTrading Inc Office"
                   onError={(e) => {
-                    e.target.src = 'public/images/multi.jpeg'
+                    e.target.src = '/images/multi.jpeg'
                   }}
                 />
               </div>
@@ -142,7 +142,7 @@ const AboutPage = () => {
                     src={leader.image} 
                     alt={leader.name}
                     onError={(e) => {
-                      e.target.src = 'public/images/multi.jpeg'
+                      e.target.src = '/images/multi.jpeg'
                     }}
                   />
                 </div>

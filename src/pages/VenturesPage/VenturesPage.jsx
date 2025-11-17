@@ -123,7 +123,7 @@ const VenturesPage = () => {
                     src={venture.image} 
                     alt={venture.name}
                     onError={(e) => {
-                      e.target.src = 'public/images/multi.jpeg'
+                      e.target.src = '/images/multi.jpeg'
                     }}
                   />
                   <div className="venture-overlay">
