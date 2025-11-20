@@ -1,9 +1,16 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Button from '../common/Button/Button'
 import Card, { CardBody } from '../common/Card/Card'
+
+import { FiMapPin, FiPhoneCall, FiMail, FiMap } from "react-icons/fi"
+
+// ❗ FIX: Import animations
+import { initRevealAnimations } from "../../utils/helpers.js"
+
 import './Contact.css'
 
 const Contact = () => {
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,177 +19,162 @@ const Contact = () => {
     message: ''
   })
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    initRevealAnimations()
+    window.scrollTo(0, 0)
+  }, [])
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log('Form submitted:', formData)
-    alert('Thank you for your message! We will get back to you soon.')
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    })
+    setIsSubmitting(true)
+
+    setTimeout(() => {
+      alert("Message sent successfully!")
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+      setIsSubmitting(false)
+    }, 1500)
   }
 
-  const contactInfo = [
-    {
-      icon: '📞',
-      title: 'Phone',
-      details: ['+91 96631 07119', '+91 73377 68950'],
-      link: 'tel:+919663107119'
-    },
-    {
-      icon: '📧',
-      title: 'Email',
-      details: ['multiuniversalinc@gmail.com'],
-      link: 'mailto:multiuniversalinc@gmail.com'
-    },
-    {
-      icon: '📍',
-      title: 'Address',
-      details: [
-        'World Trade Centre',
-        'Brigade Gateway campus,',
-        'Rajajinagar Extn, Bangalore 560055'
-      ],
-      link: 'https://maps.google.com'
-    }
-  ]
-
   return (
-    <section id="contact" className="contact section">
-      <div className="container">
-        <div className="contact-header text-center mb-4">
-          <h2 className="contact-title">Get In Touch</h2>
-          <p className="contact-subtitle">
-            Ready to collaborate or have questions? We'd love to hear from you.
-          </p>
-        </div>
+    <div className="contact-wrapper">
 
-        <div className="contact-content grid">
-          <div className="contact-info">
-            <h3>Contact Information</h3>
-            <p className="contact-description">
-              Reach out to us through any of the following channels. Our team is 
-              always ready to assist you with your queries and requirements.
-            </p>
+      <div className="contact-container">
 
-            <div className="contact-methods">
-              {contactInfo.map((info, index) => (
-                <Card key={index} className="contact-method reveal">
-                  <CardBody>
-                    <div className="method-header">
-                      <div className="method-icon">{info.icon}</div>
-                      <h4 className="method-title">{info.title}</h4>
-                    </div>
-                    <div className="method-details">
-                      {info.details.map((detail, idx) => (
-                        <p key={idx}>{detail}</p>
-                      ))}
-                    </div>
-                    <a href={info.link} className="method-link">
-                      Contact via {info.title}
-                    </a>
-                  </CardBody>
-                </Card>
-              ))}
+        {/* LEFT SIDE */}
+        <div className="left-box">
+
+          <h2 className="left-title">UNIVERSAL VENTURES</h2>
+
+          {/* OFFICE INFO */}
+          <div className="info-row">
+            <span className="icon"><FiMapPin /></span>
+            <div>
+              <h4>OUR OFFICE</h4>
+              <p>Prestige Trade Tower</p>
+              <p>Level 11, The Executive Centre</p>
+              <p>High Grounds, Palace Road</p>
+              <p>Bangalore 560001</p>
             </div>
           </div>
 
-          <div className="contact-form-container">
-            <Card className="contact-form-card">
-              <CardBody>
-                <h3>Send us a Message</h3>
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <div className="form-group">
-                    <label htmlFor="name">Full Name *</label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Enter your full name"
-                    />
-                  </div>
-
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label htmlFor="email">Email Address *</label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="Enter your email"
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="phone">Phone Number</label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="subject">Subject *</label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      placeholder="Enter message subject"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="message">Message *</label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows="5"
-                      placeholder="Enter your message..."
-                    ></textarea>
-                  </div>
-
-                  <Button 
-                    type="submit" 
-                    variant="primary" 
-                    size="large"
-                    className="submit-btn"
-                  >
-                    Send Message
-                  </Button>
-                </form>
-              </CardBody>
-            </Card>
+          {/* PHONE */}
+          <div className="info-row">
+            <span className="icon"><FiPhoneCall /></span>
+            <div>
+              <h4>CONTACT</h4>
+              <p>9972437119</p>
+            </div>
           </div>
+
+          {/* EMAIL */}
+          <div className="info-row">
+            <span className="icon"><FiMail /></span>
+            <div>
+              <h4>EMAIL US</h4>
+              <p>universalventuresglobal@gmail.com</p>
+            </div>
+          </div>
+
+          <hr className="divider" />
+
+          {/* MAP TITLE */}
+          <h4 className="map-title">
+            <FiMap style={{ marginRight: "6px" }} />
+            FIND US ON THE MAP
+          </h4>
+
+          {/* MAP */}
+          <div className="map-box">
+            <iframe
+              title="office-map"
+              width="100%"
+              height="200"
+              style={{ border: 0, borderRadius: "12px" }}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.256242912509!2d77.58003617602823!3d12.9976582147737!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae163ef1eba8b1%3A0xd67660d29f4a9585!2sPrestige%20Trade%20Tower!5e0!3m2!1sen!2sin!4v1705617777000!5m2!1sen!2sin"
+              loading="lazy"
+              allowFullScreen
+            ></iframe>
+          </div>
+
         </div>
+
+        {/* RIGHT FORM */}
+        <div className="right-box">
+
+          <h2 className="right-title">Send Your Inquiry</h2>
+
+          <form className="right-form" onSubmit={handleSubmit}>
+
+            <input 
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              required
+              value={formData.name}
+              onChange={handleChange}
+            />
+
+            <input 
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+              value={formData.email}
+              onChange={handleChange}
+            />
+
+            <input 
+              type="tel"
+              name="phone"
+              placeholder="Phone (Optional)"
+              value={formData.phone}
+              onChange={handleChange}
+            />
+
+            <select
+              name="subject"
+              required
+              value={formData.subject}
+              onChange={handleChange}
+            >
+              <option value="">-- Service Required --</option>
+              <option value="business">Business Inquiry</option>
+              <option value="support">Customer Support</option>
+              <option value="partnership">Partnership</option>
+            </select>
+
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              rows="5"
+              required
+              value={formData.message}
+              onChange={handleChange}
+            ></textarea>
+
+            <Button 
+              type="submit"
+              variant="primary"
+              size="large"
+              className="submit-btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Send Inquiry"}
+            </Button>
+
+          </form>
+
+        </div>
+
       </div>
-    </section>
+
+    </div>
   )
 }
 

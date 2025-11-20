@@ -2,32 +2,41 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../common/Button/Button'
 import Card, { CardBody } from '../common/Card/Card'
+
+import {
+  FaShieldAlt,
+  FaHandshake,
+  FaGlobeAmericas,
+  FaStar,
+  FaLightbulb
+} from "react-icons/fa";
+
 import './About.css'
 
 const About = () => {
   const coreValues = [
     {
-      icon: '⚖️',
+      icon: <FaShieldAlt />,
       title: 'Integrity',
       description: 'Conducting business with honesty, fairness, and transparency'
     },
     {
-      icon: '🤝',
+      icon: <FaHandshake />,
       title: 'Trust & Reliability',
       description: 'Building long-term relationships based on mutual respect and dependability'
     },
     {
-      icon: '🌍',
+      icon: <FaGlobeAmericas />,
       title: 'Social Responsibility',
       description: 'Giving back to the community by supporting underprivileged individuals'
     },
     {
-      icon: '⭐',
+      icon: <FaStar />,
       title: 'Excellence in Quality',
       description: 'Striving for the highest standards in products and services'
     },
     {
-      icon: '💡',
+      icon: <FaLightbulb />,
       title: 'Sustainability & Innovation',
       description: 'Adopting modern, eco-friendly, and efficient business practices'
     }
@@ -58,9 +67,10 @@ const About = () => {
               is a rapidly growing conglomerate with a strong presence in multiple industries. 
             </p>
             <p>
-              Comprising of Partners namely, Manjunath S Chetty, Ahamed Basha and Col Chennakeshava Rao, 
-              Universal MultiTrading Inc has become a trusted name in construction, exports, 
-              interior solutions, trading, travel services, healthcare, automobile care, and more.
+              Comprising of Partners namely, Manjunath S Chetty, Ahamed Basha and 
+              Col Chennakeshava Rao, Universal MultiTrading Inc has become a trusted 
+              name in construction, exports, interior solutions, trading, travel services, 
+              healthcare, automobile care, and more.
             </p>
 
             <div className="stats-grid">
@@ -77,14 +87,11 @@ const About = () => {
 
           <div className="about-image">
             <div className="image-placeholder shimmer">
-
-              {/* ✔ FIXED IMAGE PATH */}
               <img 
                 src="/images/multi.jpeg"
                 alt="Universal MultiTrading Team"
                 onLoad={(e) => e.target.parentElement.classList.remove('shimmer')}
               />
-
             </div>
           </div>
         </div>
@@ -104,7 +111,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="about-actions text-center mt-4">
+        {/* <div className="about-actions text-center mt-4">
           <Button 
             variant="primary" 
             size="large" 
@@ -113,7 +120,7 @@ const About = () => {
           >
             Learn More About Us
           </Button>
-        </div>
+        </div> */}
       </div>
     </section>
   )

@@ -1,3 +1,4 @@
+// src/components/Header/Header.jsx
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Button from '../common/Button/Button'
@@ -12,7 +13,6 @@ const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
-
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -33,10 +33,9 @@ const Header = () => {
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
       <div className="container">
         <div className="header-content">
-          <Link to="/" className="logo">
-            {/* ✔ FIXED IMAGE PATH */}
-            <img src="/images/multi.jpeg" alt="Universal MultiTrading Inc" />
 
+          <Link to="/" className="logo">
+            <img src="/images/multi.jpeg" alt="Universal MultiTrading Inc" />
             <div className="logo-text">
               <span className="logo-main">Universal MultiTrading</span>
               <span className="logo-sub">Fenix Group</span>
@@ -48,9 +47,7 @@ const Header = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`nav-link ${
-                  location.pathname === item.path ? 'nav-link-active' : ''
-                }`}
+                className={`nav-link ${location.pathname === item.path ? 'nav-link-active' : ''}`}
               >
                 {item.label}
               </Link>
@@ -58,25 +55,27 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
-            <Button 
-              variant="primary" 
-              size="small" 
-              as={Link} 
-              to="/contact"
-              className="cta-button"
-            >
-              Get In Touch
-            </Button>
-            
-            <button 
+
+            {/* ✅ UPDATED WORKING "GET IN TOUCH" BUTTON */}
+            <Link to="/contact">
+              <Button
+                variant="primary"
+                size="small"
+                className="cta-button"
+              >
+                Get In Touch
+              </Button>
+            </Link>
+
+            <button
               className={`menu-toggle ${isMenuOpen ? 'menu-toggle-open' : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              <span></span>
-              <span></span>
-              <span></span>
+              <span></span><span></span><span></span>
             </button>
+
           </div>
+
         </div>
       </div>
     </header>

@@ -1,351 +1,198 @@
 import React, { useState, useEffect } from 'react'
-import Button from '../../components/common/Button/Button'
-import Card, { CardBody } from '../../components/common/Card/Card'
-import { getContactInfo } from '../../utils/data.js'  // Changed from helpers.js to data.js
-import { initRevealAnimations } from '../../utils/helpers.js'
-import './ContactPage.css'
+import emailjs from "emailjs-com"
+import './ContactPage.css' 
 
 const ContactPage = () => {
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    company: '',
     subject: '',
-    message: '',
-    interest: ''
+    message: ''
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const contactInfo = getContactInfo()
-
-  const interests = [
-    'Partnership Opportunity',
-    'Investment Inquiry',
-    'Career Opportunity',
-    'General Inquiry',
-    'Customer Support',
-    'Vendor Registration',
-    'Media Inquiry',
-    'Other'
-  ]
 
   useEffect(() => {
-    initRevealAnimations()
     window.scrollTo(0, 0)
   }, [])
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate form submission
-    setTimeout(() => {
-      console.log('Form submitted:', formData)
-      alert('Thank you for your message! We will get back to you within 24 hours.')
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        subject: '',
-        message: '',
-        interest: ''
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      message: formData.message,
+    }
+
+    emailjs
+      .send(
+        service_iz40ben,      // ✔ Your Service ID
+      template_fcb7s4u,     // ✔ Your Template ID
+        templateParams,
+        FEjlc8RmRbqWu-95     // ✔ Your Public Key
+      )
+      .then(() => {
+        alert("Message sent successfully ✔️")
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        })
+        setIsSubmitting(false)
       })
-      setIsSubmitting(false)
-    }, 2000)
+      .catch((error) => {
+        console.error("Email Error:", error)
+        alert("Failed to send message ❌ Try again.")
+        setIsSubmitting(false)
+      })
   }
 
+  // Same custom button
+  const Button = ({ type, className, disabled, children }) => (
+    <button 
+      type={type} 
+      className={className} 
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+
   return (
-    <div className="contact-page">
-      {/* Hero Section */}
-      <section className="contact-hero">
-        <div className="container">
-          <div className="contact-hero-content">
-            <h1 className="contact-hero-title fade-in-up">Contact Us</h1>
-            <p className="contact-hero-subtitle fade-in-up">
-              Ready to collaborate or have questions? We'd love to hear from you.
-            </p>
-            <div className="contact-hero-actions fade-in-up">
-              <Button 
-                variant="primary" 
-                size="large" 
-                onClick={() => document.getElementById('contact-form').scrollIntoView({ behavior: 'smooth' })}
-              >
-                Send Message
-              </Button>
-              <Button 
-                variant="secondary" 
-                size="large" 
-                onClick={() => document.getElementById('contact-info').scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Contact Info
-              </Button>
+    <div className="contact-wrapper">
+
+      <div className="contact-container">
+
+        {/* LEFT SIDE */}
+        <div className="left-box">
+
+          <h2 className="left-title">UNIVERSAL VENTURES</h2>
+
+          <div className="info-row">
+            <span className="icon">📍</span>
+            <div>
+              <h4>OUR OFFICE</h4>
+              <p>Prestige Trade Tower</p>
+              <p>Level 11, The Executive Centre</p>
+              <p>High Grounds, Palace Road</p>
+              <p>Bangalore 560001</p>
             </div>
           </div>
-        </div>
-        <div className="contact-hero-overlay"></div>
-      </section>
 
-      {/* Contact Info */}
-      <section id="contact-info" className="contact-info-section section">
-        <div className="container">
-          <div className="section-header text-center mb-4">
-            <h2>Get In Touch</h2>
-            <p>Multiple ways to reach us</p>
-          </div>
-
-          <div className="contact-methods-grid">
-            <Card hover className="contact-method reveal">
-              <CardBody className="text-center">
-                <div className="method-icon">📞</div>
-                <h3>Phone</h3>
-                <div className="method-details">
-                  {contactInfo.phones.map((phone, index) => (
-                    <a key={index} href={`tel:${phone}`} className="method-link">
-                      {phone}
-                    </a>
-                  ))}
-                </div>
-                <p className="method-description">
-                  Available Monday to Friday, 9:00 AM - 6:00 PM
-                </p>
-              </CardBody>
-            </Card>
-
-            <Card hover className="contact-method reveal">
-              <CardBody className="text-center">
-                <div className="method-icon">📧</div>
-                <h3>Email</h3>
-                <div className="method-details">
-                  <a href={`mailto:${contactInfo.email}`} className="method-link">
-                    {contactInfo.email}
-                  </a>
-                </div>
-                <p className="method-description">
-                  We typically respond within 24 hours
-                </p>
-              </CardBody>
-            </Card>
-
-            <Card hover className="contact-method reveal">
-              <CardBody className="text-center">
-                <div className="method-icon">📍</div>
-                <h3>Office</h3>
-                <div className="method-details">
-                  <p>{contactInfo.address.line1}</p>
-                  <p>{contactInfo.address.line2}</p>
-                  <p>{contactInfo.address.line3}</p>
-                </div>
-                <p className="method-description">
-                  Visit our headquarters for meetings
-                </p>
-              </CardBody>
-            </Card>
-
-            <Card hover className="contact-method reveal">
-              <CardBody className="text-center">
-                <div className="method-icon">🌐</div>
-                <h3>Website</h3>
-                <div className="method-details">
-                  <a href={contactInfo.social.website} className="method-link" target="_blank" rel="noopener noreferrer">
-                    {contactInfo.social.website}
-                  </a>
-                </div>
-                <p className="method-description">
-                  Visit our website for more information
-                </p>
-              </CardBody>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form */}
-      <section id="contact-form" className="contact-form-section section">
-        <div className="container">
-          <div className="contact-form-content grid">
-            <div className="form-intro">
-              <h2>Send Us a Message</h2>
-              <p>
-                Have a question about our services? Interested in partnership opportunities? 
-                Or just want to learn more about what we do? Fill out the form below and 
-                our team will get back to you as soon as possible.
-              </p>
-              
-              <div className="form-features">
-                <div className="feature-item">
-                  <span className="feature-icon">⚡</span>
-                  <div>
-                    <strong>Quick Response</strong>
-                    <p>We reply within 24 hours</p>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <span className="feature-icon">🔒</span>
-                  <div>
-                    <strong>Secure & Private</strong>
-                    <p>Your information is safe with us</p>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <span className="feature-icon">💼</span>
-                  <div>
-                    <strong>Expert Assistance</strong>
-                    <p>Get help from our specialists</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <Card className="contact-form-card reveal">
-              <CardBody>
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label htmlFor="name">Full Name *</label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        placeholder="Enter your full name"
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="email">Email Address *</label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="Enter your email address"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label htmlFor="phone">Phone Number</label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="company">Company</label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        placeholder="Enter your company name"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="interest">Area of Interest</label>
-                    <select
-                      id="interest"
-                      name="interest"
-                      value={formData.interest}
-                      onChange={handleChange}
-                    >
-                      <option value="">Select an option</option>
-                      {interests.map((interest, index) => (
-                        <option key={index} value={interest}>
-                          {interest}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="subject">Subject *</label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      placeholder="Enter message subject"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="message">Message *</label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows="6"
-                      placeholder="Tell us about your inquiry..."
-                    ></textarea>
-                  </div>
-
-                  <Button 
-                    type="submit" 
-                    variant="primary" 
-                    size="large"
-                    className="submit-btn"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="loading-spinner"></div>
-                        Sending...
-                      </>
-                    ) : (
-                      'Send Message'
-                    )}
-                  </Button>
-                </form>
-              </CardBody>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="map-section">
-        <div className="container">
-          <div className="map-placeholder">
-            <div className="map-content">
-              <h3>Visit Our Office</h3>
-              <p>World Trade Centre, Brigade Gateway campus, Rajajinagar Extn, Bangalore 560055</p>
-              <Button 
-                variant="primary" 
-                as="a" 
-                href="https://maps.google.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                Get Directions
-              </Button>
+          <div className="info-row">
+            <span className="icon">📞</span>
+            <div>
+              <h4>CONTACT</h4>
+              <p>9972437119</p>
             </div>
           </div>
+
+          <div className="info-row">
+            <span className="icon">📧</span>
+            <div>
+              <h4>EMAIL US</h4>
+              <p>universalventuresglobal@gmail.com</p>
+            </div>
+          </div>
+
+          <hr className="divider" /> 
+
+          <h4 className="map-title">FIND US ON THE MAP</h4>
+
+          <div className="map-box">
+            <iframe
+              title="office-map"
+              width="100%"
+              height="200"
+              style={{ border: 0, borderRadius: "16px" }}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.256242912509!2d77.58003617602823!3d12.9976582147737!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae163ef1eba8b1%3A0xd67660d29f4a9585!2sPrestige%20Trade%20Tower!5e0!3m2!1sen!2sin!4v1705617777000!5m2!1sen!2sin"
+              loading="lazy"
+              allowFullScreen
+            ></iframe>
+          </div>
+
         </div>
-      </section>
+
+        {/* RIGHT SIDE FORM */}
+        <div className="right-box">
+
+          <h2 className="right-title">Send Your Inquiry</h2>
+
+          <form className="right-form" onSubmit={handleSubmit}>
+
+            <input 
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              required
+              value={formData.name}
+              onChange={handleChange}
+            />
+
+            <input 
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+              value={formData.email}
+              onChange={handleChange}
+            />
+
+            <input 
+              type="tel"
+              name="phone"
+              placeholder="Phone (Optional)"
+              value={formData.phone}
+              onChange={handleChange}
+            />
+
+            <select
+              name="subject"
+              required
+              value={formData.subject}
+              onChange={handleChange}
+            >
+              <option value="">-- Service Required --</option>
+              <option value="business">Business Inquiry</option>
+              <option value="support">Customer Support</option>
+              <option value="partnership">Partnership</option>
+            </select>
+
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              rows="5"
+              required
+              value={formData.message}
+              onChange={handleChange}
+            ></textarea>
+
+            <Button 
+              type="submit"
+              className="submit-btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Send Inquiry"}
+            </Button>
+
+          </form>
+
+        </div>
+
+      </div>
+
     </div>
   )
 }

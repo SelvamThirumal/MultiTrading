@@ -1,388 +1,342 @@
-.contact-page {
-  padding-top: 80px;
+/* ============================================================
+    ✨ PREMIUM 3D CONTACT PAGE – ANIMATION + GLASS + NEON
+    (MODIFIED FOR SMALLER CONTAINER SIZE)
+============================================================ */
+
+/* ----- GLOBAL TOKENS ----- */
+:root {
+  --primary: #4a5eff;
+  --primary2: #8e6bff;
+  --dark: #0e1026;
+  --text: #505872;
+  --glass: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,255,255,0.35);
+  --shadow-3d: 0 25px 60px rgba(0,0,0,0.18);
 }
 
-/* Hero Section */
-.contact-hero {
-  position: relative;
-  height: 60vh;
-  min-height: 500px;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+/* ============================================================
+    BACKGROUND – FLOATING GLOW ORBS (3D PARALLAX)
+============================================================ */
+.contact-wrapper {
+  padding: 50px 20px;
+  min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  color: var(--white);
-  text-align: center;
+  background: radial-gradient(circle at top, #eef2ff, #dde4ff, #eef1ff);
   overflow: hidden;
-}
-
-.contact-hero-content {
   position: relative;
-  z-index: 2;
-  max-width: 800px;
-  padding: 2rem;
 }
 
-.contact-hero-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+/* Floating glowing blobs (Parallax effect) */
+.contact-wrapper::before,
+.contact-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.contact-wrapper::before {
+  background: #7b61ff;
+  top: -150px;
+  left: -120px;
+  animation: blobMove1 12s ease-in-out infinite alternate;
+}
+.contact-wrapper::after {
+  background: #ff7eb8;
+  bottom: -160px;
+  right: -140px;
+  animation: blobMove2 10s ease-in-out infinite alternate;
+}
+
+@keyframes blobMove1 {
+  from { transform: translate(0,0) }
+  to 	{ transform: translate(50px,80px) }
+}
+
+@keyframes blobMove2 {
+  from { transform: translate(0,0) }
+  to 	{ transform: translate(-60px,-40px) }
+}
+
+/* ============================================================
+    MAIN CONTAINER – 3D PARALLAX CARD (Glassmorphism)
+============================================================ */
+.contact-container {
+  width: 100%;
+  /* *** REDUCED CONTAINER SIZE: CHANGED FROM 1200px to 960px *** */
+  max-width: 960px; 
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: var(--shadow-3d);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: cardDrop 1s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+@keyframes cardDrop {
+  from { transform: translateY(60px) scale(.92); opacity: 0; }
+  to 	{ transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* PARALLAX HOVER (Tilting effect) */
+.contact-container:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-3deg) scale(1.01);
+  transition: 0.6s ease;
+}
+
+/* ============================================================
+    LEFT PANEL – INFO + MAP
+============================================================ */
+.left-box {
+  /* Reduced padding slightly for smaller container */
+  padding: 35px; 
+  border-right: 2px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(18px);
+}
+
+.left-title {
+  font-size: 24px; /* Reduced from 26px */
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: var(--dark);
+  animation: fadeUp 1s ease forwards;
+}
+
+/* INFO BLOCKS */
+.info-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px; /* Reduced margin */
+  align-items: flex-start;
+  transition: 0.4s ease;
+  transform-style: preserve-3d;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.info-row:hover {
+  transform: translateX(8px) translateZ(12px);
+}
+
+.icon {
+  font-size: 24px; /* Reduced from 26px */
+  background: rgba(255,255,255,0.35);
+  padding: 10px; /* Reduced padding */
+  border-radius: 12px;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.info-row:hover .icon {
+  transform: translateY(-6px) rotate(-10deg);
+}
+
+.info-row h4 {
+  margin: 0;
   font-weight: 700;
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out 0.3s forwards;
+  color: var(--dark);
 }
 
-.contact-hero-subtitle {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  margin-bottom: 2.5rem;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out 0.6s forwards;
+.info-row p {
+  margin: 2px 0;
+  color: var(--text);
+}
+
+/* DIVIDER */
+.divider {
+  margin: 25px 0;
+  border: none;
+  height: 1px;
+  background: rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+    MAP – 3D GLASS CARD + NEON GLOW
+============================================================ */
+.map-title {
+  font-size: 15px;
+  margin: 18px 0 10px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.map-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.22);
+  transform-style: preserve-3d;
+}
+
+/* NEON BORDER GLOW */
+.map-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(130deg, var(--primary), var(--primary2), #ff77d4);
+  filter: blur(25px);
+  opacity: 0.5;
+  z-index: -1;
+  transition: .4s ease;
+}
+
+.map-box:hover::before {
+  filter: blur(35px);
   opacity: 0.9;
 }
 
-.contact-hero-actions {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out 0.9s forwards;
-}
-
-.contact-hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* MAP iframe (pulled forward in Z-space) */
+.map-box iframe {
   width: 100%;
-  height: 100%;
-  background: url('/images/hero-bg.jpg') center/cover no-repeat;
-  opacity: 0.2;
+  height: 200px;
+  transform: translateZ(18px);
+  border-radius: 16px;
+  border: none;
+  transition: 0.4s ease;
 }
 
-/* Contact Info Section */
-.contact-info-section {
-  background: var(--background-light);
+.map-box:hover iframe {
+  transform: translateZ(30px) scale(1.03);
 }
 
-.contact-methods-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+/* ============================================================
+    RIGHT PANEL – FORM
+============================================================ */
+.right-box {
+  padding: 35px; /* Reduced padding slightly for smaller container */
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(18px);
 }
 
-.contact-method {
-  text-align: center;
-  border: 1px solid var(--gray-200);
-  transition: all var(--transition-normal);
+.right-title {
+  font-size: 22px; /* Reduced from 24px */
+  font-weight: 800;
+  margin-bottom: 22px;
+  color: var(--dark);
+  animation: fadeUp 1s ease forwards;
 }
 
-.contact-method:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-xl);
-}
-
-.method-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.contact-method h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--primary-dark);
-}
-
-.method-details {
-  margin-bottom: 1rem;
-}
-
-.method-link {
-  display: block;
-  color: var(--primary-blue);
-  text-decoration: none;
-  font-weight: 500;
-  margin: 0.5rem 0;
-  transition: color var(--transition-fast);
-}
-
-.method-link:hover {
-  color: var(--primary-dark);
-  text-decoration: underline;
-}
-
-.method-description {
-  color: var(--text-light);
-  font-size: 0.875rem;
-  margin: 0;
-}
-
-/* Contact Form Section */
-.contact-form-section {
-  background: var(--white);
-}
-
-.contact-form-content {
-  grid-template-columns: 1fr 1.5fr;
-  gap: 4rem;
-  align-items: start;
-}
-
-.form-intro h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
-  color: var(--primary-dark);
-}
-
-.form-intro p {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  color: var(--text-light);
-}
-
-.form-features {
+.right-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 14px; /* Reduced gap */
 }
 
-.feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+/* FORM INPUTS (Glassy style) */
+.right-form input,
+.right-form select,
+.right-form textarea {
+  padding: 12px 14px; /* Reduced padding */
+  border-radius: 12px; /* Reduced radius */
+  font-size: 15px;
+  border: 2px solid rgba(180,184,190,0.4);
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: .3s ease;
 }
 
-.feature-icon {
-  font-size: 1.5rem;
-  width: 50px;
-  height: 50px;
-  background: var(--gradient-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  flex-shrink: 0;
-}
-
-.feature-item strong {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--text-dark);
-}
-
-.feature-item p {
-  margin: 0;
-  color: var(--text-light);
-  font-size: 0.875rem;
-}
-
-.contact-form-card {
-  border: 1px solid var(--gray-200);
-  box-shadow: var(--shadow-lg);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-group label {
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-  color: var(--text-dark);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--gray-200);
-  border-radius: var(--radius-md);
-  font-size: 1rem;
-  transition: all var(--transition-fast);
-  font-family: inherit;
-  background: var(--white);
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+/* FOCUS State (3D Pop-out) */
+.right-form input:focus,
+.right-form select:focus,
+.right-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px rgba(52,84,255,0.25);
+  transform: translateY(-4px) translateZ(10px);
   outline: none;
-  border-color: var(--primary-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.form-group textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-.form-group select {
-  cursor: pointer;
-}
-
+/* SUBMIT BUTTON – 3D NEON */
 .submit-btn {
-  width: 100%;
-  margin-top: 1rem;
-  font-weight: 600;
+  padding: 12px; /* Reduced padding */
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+  color: white !important;
+  font-weight: 700;
+  border-radius: 12px !important; /* Reduced radius */
+  border: none;
+  letter-spacing: .4px;
+  transition: 0.4s ease;
   position: relative;
-}
-
-.loading-spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid transparent;
-  border-top: 2px solid currentColor;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-right: 0.5rem;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* Map Section */
-.map-section {
-  background: var(--background-light);
-  padding: 4rem 0;
-}
-
-.map-placeholder {
-  height: 400px;
-  background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
-  border-radius: var(--radius-xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  box-shadow: 0 14px 40px rgba(52,84,255,0.45);
   overflow: hidden;
 }
 
-.map-placeholder::before {
-  content: '';
+/* HOVER – 3D POP + GLOW */
+.submit-btn:hover {
+  transform: translateY(-6px) translateZ(20px);
+  box-shadow: 0 22px 60px rgba(52,84,255,0.55);
+  cursor: pointer;
+}
+
+/* Shimmer effect */
+.submit-btn::after {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url('/images/hero-bg.jpg') center/cover no-repeat;
-  opacity: 0.1;
+  top: -140%;
+  left: -40%;
+  width: 40%;
+  height: 280%;
+  transform: rotate(25deg);
+  background: rgba(255,255,255,0.3);
+  transition: .7s ease;
 }
 
-.map-content {
-  text-align: center;
-  position: relative;
-  z-index: 2;
-  color: var(--text-dark);
+.submit-btn:hover::after {
+  left: 140%;
 }
 
-.map-content h3 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  color: var(--primary-dark);
-}
-
-.map-content p {
-  font-size: 1.125rem;
-  margin-bottom: 2rem;
-  color: var(--text-light);
-  max-width: 400px;
-}
-
-/* Responsive Design */
-@media (max-width: 968px) {
-  .contact-form-content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+/* ============================================================
+    RESPONSIVE
+============================================================ */
+/* The breakpoint for stacking remains 900px, ensuring desktop responsiveness */
+@media (max-width: 900px) { 
+  .contact-container {
+    grid-template-columns: 1fr; /* Stack into a single column */
+    max-width: 500px; /* Constrain stacked view on tablets */
   }
-
-  .form-intro {
-    order: 2;
+  .left-box {
+    border-right: none;
+    border-bottom: 2px solid rgba(255,255,255,0.4);
   }
-
-  .contact-form-card {
-    order: 1;
+  /* Ensure padding is consistent when stacked */
+  .left-box,
+  .right-box {
+    padding: 40px; 
   }
 }
 
-@media (max-width: 768px) {
-  .contact-hero {
-    height: 50vh;
-    min-height: 400px;
+/* Mobile responsiveness adjustments */
+@media (max-width: 500px) {
+  .contact-wrapper {
+    padding: 30px 15px;
   }
-
-  .contact-hero-actions {
-    flex-direction: column;
-    align-items: center;
+  .left-box,
+  .right-box {
+    padding: 30px 20px;
   }
-
-  .contact-hero-actions .btn {
-    width: 100%;
-    max-width: 250px;
+  .left-title,
+  .right-title {
+    font-size: 20px;
   }
-
-  .contact-methods-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  .info-row h4 {
+    font-size: 14px;
   }
-
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .form-features {
-    gap: 1rem;
-  }
-
-  .feature-item {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.5rem;
-  }
-
-  .map-placeholder {
-    height: 300px;
+  .map-box iframe {
+    height: 170px;
   }
 }
 
-@media (max-width: 480px) {
-  .contact-hero {
-    height: 40vh;
-    min-height: 300px;
-  }
-
-  .contact-hero-content {
-    padding: 1rem;
-  }
-
-  .contact-methods-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .map-content h3 {
-    font-size: 1.5rem;
-  }
-
-  .map-content p {
-    font-size: 1rem;
-  }
+/* FadeUp animation for initial load of text elements */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to 	{ opacity: 1; transform: translateY(0); }
 }

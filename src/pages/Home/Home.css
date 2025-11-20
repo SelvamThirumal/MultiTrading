@@ -1,33 +1,128 @@
+/* ============================================
+   GLOBAL HOME PAGE WRAPPER
+============================================ */
 .home-page {
   overflow-x: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #eef1ff, #f8faff);
 }
 
-/* Ensure sections have proper spacing */
+/* Smooth section spacing */
 .home-page > section {
   position: relative;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  z-index: 2;
 }
 
-/* Custom animations for home page */
+/* ============================================
+   LUXURY FLOATING BACKGROUND BLOBS
+============================================ */
+.home-page::before,
+.home-page::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-page::before {
+  top: -180px;
+  left: -120px;
+  background: radial-gradient(circle, #6a7bff, #8f5bff, transparent 70%);
+  animation: floatBlob1 10s ease-in-out infinite alternate;
+}
+
+.home-page::after {
+  bottom: -200px;
+  right: -150px;
+  background: radial-gradient(circle, #ff85c0, #ffd6e8, transparent 70%);
+  animation: floatBlob2 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatBlob1 {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(40px,60px); }
+}
+
+@keyframes floatBlob2 {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-50px,-40px); }
+}
+
+/* ============================================
+   LUXURY REVEAL ANIMATION (APPLE STYLE)
+============================================ */
 .home-page .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease;
+  transform: translateY(40px) scale(0.98);
+  filter: blur(6px);
+  transition: opacity 0.8s ease, 
+              transform 0.9s cubic-bezier(.2,1,.2,1),
+              filter 0.9s ease;
 }
 
 .home-page .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
-/* Gradient backgrounds for different sections */
+/* Soft fade delay for elements */
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+
+/* ============================================
+   PREMIUM GRADIENT SECTIONS
+============================================ */
 .home-page .about {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: linear-gradient(135deg, #fafbff 0%, #eef3ff 100%);
+  position: relative;
 }
 
 .home-page .leadership {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
 }
 
 .home-page .contact {
-  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+}
+
+/* ============================================
+   3D SCROLL PARALLAX EFFECT FOR BACKGROUNDS
+============================================ */
+.home-page section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: translateZ(-60px) scale(1.12);
+  filter: blur(20px);
+  opacity: 0.12;
+  z-index: -1;
+}
+
+/* ============================================
+   LUXURY CARD HOVER (GLOBAL)
+============================================ */
+.home-page .card-hover {
+  transition: transform .5s cubic-bezier(.2,1,.2,1),
+              box-shadow .5s ease;
+}
+
+.home-page .card-hover:hover {
+  transform: translateY(-14px) scale(1.03) rotateX(6deg) rotateY(-6deg);
+  box-shadow: 0 35px 60px rgba(52,84,255,0.25);
+}
+
+/* Optional glow */
+.home-page .card-hover:hover::before {
+  opacity: 1;
+  filter: blur(18px);
 }

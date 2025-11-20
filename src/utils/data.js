@@ -60,31 +60,31 @@ export const getServices = () => [
     title: 'Construction & Development',
     description: 'End-to-end construction services for residential and commercial projects',
     icon: '🏗️',
-    ventures: ['Fenix Builders & Developers']
+    ventures: ['Universel Builders & Developers']
   },
   {
     title: 'International Trade',
     description: 'Export-import services with global market reach',
     icon: '🌐',
-    ventures: ['Fenix Exports & Imports', 'Fenix Multi Trading']
+    ventures: ['Universel Exports & Imports', 'Universel Multi Trading']
   },
   {
     title: 'Design & Interiors',
     description: 'Complete interior design and execution solutions',
     icon: '🎨',
-    ventures: ['Fenix Interior Solutions']
+    ventures: ['Universel Interior Solutions']
   },
   {
     title: 'Premium Services',
     description: 'Luxury transportation and concierge services',
     icon: '🚗',
-    ventures: ['Fenix Travel Solutions']
+    ventures: ['Universel Travel Solutions']
   },
   {
     title: 'Healthcare & Wellness',
     description: 'Pharmaceuticals and healthcare products distribution',
     icon: '🏥',
-    ventures: ['Med-X Pharma', 'Fenix Foundation']
+    ventures: ['Med-X Pharma', 'Universel Foundation']
   },
   {
     title: 'Consumer Goods',

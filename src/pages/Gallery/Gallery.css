@@ -433,3 +433,323 @@
     font-size: 1.25rem;
   }
 }
+/* =======================
+   PREMIUM GALLERY STYLING  
+   Ultra Modern + 3D + Glow
+========================== */
+
+/* Page Base */
+.gallery-page {
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #f8faff, #eef2ff);
+}
+
+/* Floating gradient blobs */
+.gallery-page::before,
+.gallery-page::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.gallery-page::before {
+  top: -120px;
+  left: -140px;
+  background: radial-gradient(circle, #637eff, #b38dff, transparent 70%);
+  animation: floatA 11s ease-in-out infinite alternate;
+}
+
+.gallery-page::after {
+  bottom: -140px;
+  right: -140px;
+  background: radial-gradient(circle, #ffb2d7, #ffe2f3, transparent 70%);
+  animation: floatB 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatA { 0% {transform: translate(0,0);} 100% {transform: translate(40px,20px);} }
+@keyframes floatB { 0% {transform: translate(0,0);} 100% {transform: translate(-40px,-20px);} }
+
+/* =======================
+   HERO SECTION
+========================== */
+.gallery-hero {
+  height: 60vh;
+  min-height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 30% 20%, #4f5cff, #1e1e3f);
+  overflow: hidden;
+}
+
+.gallery-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.25;
+  background: url('/images/hero-bg.jpg') center/cover no-repeat;
+}
+
+.gallery-hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.gallery-hero-subtitle {
+  margin-top: 10px;
+  opacity: 0.85;
+  font-size: 1.25rem;
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   FILTER BUTTONS
+=========================== */
+.filter-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid #cfd2ff;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.filter-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #637eff, #8b6dff);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(99,126,255,0.25);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #637eff, #8b6dff);
+  color: white;
+  box-shadow: 0 10px 28px rgba(125,102,255,0.35);
+}
+
+/* ===========================
+   GALLERY GRID
+=========================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.gallery-item {
+  position: relative;
+  cursor: pointer;
+  border-radius: 18px;
+  overflow: hidden;
+  transform: translateZ(0);
+  animation: fadeUp 0.8s ease both;
+}
+
+/* 3D Hover Zoom */
+.gallery-image {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  transition: 0.5s ease;
+  transform: scale(1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12);
+  filter: brightness(0.85);
+}
+
+/* Overlay */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+  opacity: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding: 20px;
+  transition: 0.4s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Text */
+.gallery-title {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.gallery-description {
+  color: #dcdcdc;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.view-btn {
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.gallery-item:hover .view-btn {
+  opacity: 1;
+}
+
+/* ===========================
+   MODAL (IMAGE POPUP)
+=========================== */
+.image-modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-image-container {
+  position: relative;
+}
+
+.modal-image-container img {
+  width: 100%;
+  border-radius: 16px;
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Modal navigation arrows */
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.7);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  font-size: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.modal-prev { left: 10px; }
+.modal-next { right: 10px; }
+
+.modal-nav:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.15);
+}
+
+/* ===========================
+   STATS SECTION
+=========================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+  transition: 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #637eff;
+}
+
+.stat-label {
+  margin-top: 4px;
+  color: #444;
+}
+
+/* CTA Section */
+.gallery-cta {
+  text-align: center;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .gallery-hero-title {
+    font-size: 2.4rem;
+  }
+}
+/* ===========================================================
+   FIX: HERO TEXT ALWAYS VISIBLE (NO FADE / NO OPACITY HIDE)
+   Matches the Ventures Page style
+=========================================================== */
+
+.gallery-hero-title,
+.gallery-hero-subtitle {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Optional: Make title bold white like Ventures Page */
+.gallery-hero-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* Optional: Subtitle clean white */
+.gallery-hero-subtitle {
+  color: #ffffff !important;
+  opacity: 0.95 !important;
+}
